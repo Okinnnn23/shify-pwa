@@ -12,6 +12,7 @@
     :root {
       --bg: #0b0b0d;
       --card: #15151a;
+      --card2: #1c1c24;
       --text: #f5f5f7;
       --muted: #9a9aa3;
       --accent: #f2c94c;
@@ -24,112 +25,144 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: env(safe-area-inset-top) 18px calc(env(safe-area-inset-bottom) + 18px);
+      padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 112px);
     }
     .top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 14px;
+      margin-bottom: 14px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 20px;
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      display: grid; place-items: center;
+      color: var(--accent); font-weight: 800; font-size: 20px;
     }
-    h1 { margin: 0; font-size: 18px; letter-spacing: 0.2px; }
+    h1 { margin: 0; font-size: 18px; }
     .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      margin: 24px 0;
+    .tabs {
+      display: flex; gap: 8px; margin-bottom: 14px;
     }
-    .row { display: flex; gap: 10px; margin-bottom: 12px; }
+    .tab {
+      flex: 1; background: var(--card); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .tab.active {
+      background: var(--card2); color: var(--accent); border-color: var(--accent);
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px; margin-bottom: 12px;
+    }
+    .col { display: flex; flex-direction: column; gap: 8px; }
+    .row { display: flex; gap: 8px; }
     input {
-      flex: 1;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 14px;
-      outline: none;
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 12px; font-size: 14px; outline: none;
     }
     input:focus { border-color: var(--accent); }
-    button {
-      background: var(--accent);
-      color: #111;
-      border: 0;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
+    button.btn {
+      background: var(--accent); color: #111; border: 0; border-radius: 12px;
+      padding: 11px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
+      white-space: nowrap;
     }
-    audio { width: 100%; margin-top: 8px; }
-    .hint {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.5;
-      text-align: center;
+    button.ghost {
+      background: var(--card2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 10px; font-size: 12px; cursor: pointer;
     }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .track {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px 12px;
+    }
+    .track.playing { border-color: var(--accent); }
+    .track-main { flex: 1; min-width: 0; cursor: pointer; }
+    .track-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-url { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .mini {
+      position: fixed; left: 12px; right: 12px;
+      bottom: calc(env(safe-area-inset-bottom) + 12px);
+      background: rgba(21, 21, 26, 0.96);
+      border: 1px solid var(--border); border-radius: 18px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .mini-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .mini-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-sub { font-size: 11px; color: var(--muted); }
+    .mini-ctrl { display: flex; gap: 6px; }
+    audio { width: 100%; height: 34px; }
+    .footer { text-align: center; color: var(--muted); font-size: 11px; margin-top: 18px; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div>
-    <div class="top">
-      <div class="brand">
-        <div class="logo">S</div>
-        <div>
-          <h1>Shify</h1>
-          <div class="sub">Web Companion • Add to Home</div>
-        </div>
+  <div class="top">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <h1>Shify</h1>
+        <div class="sub">Queue • Mini Player • Add to Home</div>
       </div>
-    </div>
-
-    <div class="card">
-      <div class="sub" style="margin-bottom:8px;">Tempel URL stream audio/MP3 atau endpoint backend kamu</div>
-      <div class="row">
-        <input id="streamUrl" type="url" placeholder="https://contoh.com/lagu.mp3" />
-        <button id="loadBtn" type="button">Putar</button>
-      </div>
-      <audio id="player" controls playsinline preload="metadata"></audio>
     </div>
   </div>
 
-  <div class="hint" id="status">
-    Di Safari iPhone: ketuk tombol <strong>Share</strong> lalu pilih <strong>Add to Home Screen</strong>.
+  <div class="tabs">
+    <button class="tab active" data-tab="queue" type="button">Daftar Lagu</button>
+    <button class="tab" data-tab="add" type="button">Tambah URL</button>
+  </div>
+
+  <section id="view-queue">
+    <div class="card">
+      <input id="searchInput" type="search" placeholder="Cari judul lagu di daftar..." />
+    </div>
+    <div class="list" id="trackList"></div>
+  </section>
+
+  <section id="view-add" class="hidden">
+    <div class="card col">
+      <input id="titleInput" type="text" placeholder="Judul lagu (contoh: Lagu Santai)" />
+      <input id="urlInput" type="url" placeholder="https://contoh.com/lagu.mp3" />
+      <div class="row">
+        <button class="btn" id="addBtn" type="button">Simpan ke Daftar</button>
+        <button class="ghost" id="exportBtn" type="button">Salin JSON</button>
+      </div>
+      <div class="sub" id="msg">Catatan: URL stream harus bisa diakses langsung (HTTPS) dan tidak diblokir CORS/403.</div>
+    </div>
+  </section>
+
+  <div class="footer">Made by Okinnn</div>
+
+  <div class="mini">
+    <div class="mini-top">
+      <div style="min-width:0;">
+        <div class="mini-title" id="nowTitle">Belum ada lagu dipilih</div>
+        <div class="mini-sub" id="nowSub">Pilih lagu dari daftar atau tambah URL</div>
+      </div>
+      <div class="mini-ctrl">
+        <button class="ghost" id="prevBtn" type="button">Prev</button>
+        <button class="btn" id="toggleBtn" type="button">Play</button>
+        <button class="ghost" id="nextBtn" type="button">Next</button>
+      </div>
+    </div>
+    <audio id="player" controls playsinline preload="metadata"></audio>
   </div>
 
   <script>
     const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b0b0d"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#f2c94c" font-family="Arial, sans-serif" font-size="280" font-weight="800">S</text></svg>`;
     const iconUrl = "data:image/svg+xml," + encodeURIComponent(iconSvg);
-
     const appleIcon = document.createElement("link");
     appleIcon.rel = "apple-touch-icon";
     appleIcon.href = iconUrl;
     document.head.appendChild(appleIcon);
 
     const manifest = {
-      name: "Shify",
-      short_name: "Shify",
-      start_url: "./",
-      display: "standalone",
-      background_color: "#0b0b0d",
-      theme_color: "#0b0b0d",
+      name: "Shify", short_name: "Shify", start_url: "./", display: "standalone",
+      background_color: "#0b0b0d", theme_color: "#0b0b0d",
       icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any" }]
     };
     const manifestLink = document.createElement("link");
@@ -137,29 +170,129 @@
     manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
     document.head.appendChild(manifestLink);
 
-    const input = document.getElementById("streamUrl");
-    const player = document.getElementById("player");
-    const statusEl = document.getElementById("status");
-    const SAVED_KEY = "shify_pwa_last_url";
+    const KEY = "shify_pwa_tracks_v1";
+    const defaultTracks = [
+      { title: "Sample Audio 1", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+      { title: "Sample Audio 2", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" }
+    ];
 
-    const saved = localStorage.getItem(SAVED_KEY);
-    if (saved) {
-      input.value = saved;
-      player.src = saved;
+    let tracks = JSON.parse(localStorage.getItem(KEY) || "null") || defaultTracks;
+    let currentIndex = -1;
+
+    const player = document.getElementById("player");
+    const listEl = document.getElementById("trackList");
+    const searchEl = document.getElementById("searchInput");
+    const nowTitle = document.getElementById("nowTitle");
+    const nowSub = document.getElementById("nowSub");
+    const toggleBtn = document.getElementById("toggleBtn");
+
+    function save() { localStorage.setItem(KEY, JSON.stringify(tracks)); }
+
+    function updateMediaSession(track) {
+      if (!("mediaSession" in navigator) || !track) return;
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: track.title,
+        artist: "Shify Web",
+        artwork: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml" }]
+      });
+      navigator.mediaSession.setActionHandler("play", () => player.play());
+      navigator.mediaSession.setActionHandler("pause", () => player.pause());
+      navigator.mediaSession.setActionHandler("previoustrack", () => playAt(currentIndex - 1));
+      navigator.mediaSession.setActionHandler("nexttrack", () => playAt(currentIndex + 1));
     }
 
-    document.getElementById("loadBtn").addEventListener("click", async () => {
-      const url = input.value.trim();
-      if (!url) return;
-      localStorage.setItem(SAVED_KEY, url);
-      player.src = url;
+    function playAt(index) {
+      if (!tracks.length) return;
+      currentIndex = (index + tracks.length) % tracks.length;
+      const t = tracks[currentIndex];
+      player.src = t.url;
+      nowTitle.textContent = t.title;
+      nowSub.textContent = `Track ${currentIndex + 1} dari ${tracks.length}`;
+      updateMediaSession(t);
+      render();
+      player.play().catch(() => { nowSub.textContent = "Tekan Play pada player jika diblokir."; });
+    }
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = tracks
+        .map((t, i) => ({ ...t, i }))
+        .filter(item => !q || item.title.toLowerCase().includes(q) || item.url.toLowerCase().includes(q));
+
+      listEl.innerHTML = filtered.length ? "" : `<div class="card sub">Belum ada lagu yang cocok.</div>`;
+      for (const item of filtered) {
+        const div = document.createElement("div");
+        div.className = "track" + (item.i === currentIndex ? " playing" : "");
+        div.innerHTML = `
+          <div class="track-main">
+            <div class="track-title">${escapeHtml(item.title)}</div>
+            <div class="track-url">${escapeHtml(item.url)}</div>
+          </div>
+          <button class="ghost" type="button">Hapus</button>
+        `;
+        div.querySelector(".track-main").addEventListener("click", () => playAt(item.i));
+        div.querySelector("button").addEventListener("click", () => {
+          tracks.splice(item.i, 1);
+          if (currentIndex === item.i) { currentIndex = -1; player.pause(); player.removeAttribute("src"); }
+          else if (currentIndex > item.i) currentIndex--;
+          save();
+          render();
+        });
+        listEl.appendChild(div);
+      }
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, m => ({ "&":"&","<":"<",">":">",'"':""","'":"'" }[m]));
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("view-queue").classList.toggle("hidden", tab !== "queue");
+        document.getElementById("view-add").classList.toggle("hidden", tab !== "add");
+      });
+    });
+
+    document.getElementById("addBtn").addEventListener("click", () => {
+      const url = document.getElementById("urlInput").value.trim();
+      const title = document.getElementById("titleInput").value.trim() || url.split("/").pop() || "Lagu Baru";
+      const msg = document.getElementById("msg");
+      if (!url) { msg.textContent = "Isi URL audio terlebih dahulu."; return; }
+      tracks.unshift({ title, url });
+      if (currentIndex >= 0) currentIndex++;
+      save();
+      document.getElementById("titleInput").value = "";
+      document.getElementById("urlInput").value = "";
+      msg.textContent = "Tersimpan ke daftar lagu.";
+      render();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", async () => {
+      const msg = document.getElementById("msg");
       try {
-        await player.play();
-        statusEl.textContent = "Sedang memutar stream.";
+        await navigator.clipboard.writeText(JSON.stringify(tracks, null, 2));
+        msg.textContent = "JSON daftar lagu disalin ke clipboard.";
       } catch {
-        statusEl.textContent = "URL tersimpan. Tekan play pada kontrol audio jika diblokir.";
+        msg.textContent = "Gagal menyalin otomatis.";
       }
     });
+
+    toggleBtn.addEventListener("click", () => {
+      if (!player.src && tracks.length) return playAt(0);
+      if (player.paused) player.play().catch(() => {});
+      else player.pause();
+    });
+    document.getElementById("prevBtn").addEventListener("click", () => playAt(currentIndex - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => playAt(currentIndex + 1));
+    player.addEventListener("play", () => { toggleBtn.textContent = "Pause"; });
+    player.addEventListener("pause", () => { toggleBtn.textContent = "Play"; });
+    player.addEventListener("ended", () => playAt(currentIndex + 1));
+    searchEl.addEventListener("input", render);
+
+    render();
   </script>
 </body>
 </html>
