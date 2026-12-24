@@ -4,100 +4,44 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0b0d" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Shify" />
   <title>Shify</title>
   <style>
-    :root {
-      --bg: #0b0b0d;
-      --card: #15151a;
-      --card2: #1c1c24;
-      --text: #f5f5f7;
-      --muted: #9a9aa3;
-      --accent: #f2c94c;
-      --border: #26262f;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100dvh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 112px);
-    }
-    .top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .logo {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: var(--card); border: 1px solid var(--border);
-      display: grid; place-items: center;
-      color: var(--accent); font-weight: 800; font-size: 20px;
-    }
-    h1 { margin: 0; font-size: 18px; }
-    .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
-    .tabs {
-      display: flex; gap: 8px; margin-bottom: 14px;
-    }
-    .tab {
-      flex: 1; background: var(--card); color: var(--muted);
-      border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px; font-weight: 600; font-size: 13px; cursor: pointer;
-    }
-    .tab.active {
-      background: var(--card2); color: var(--accent); border-color: var(--accent);
-    }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 14px; margin-bottom: 12px;
-    }
-    .col { display: flex; flex-direction: column; gap: 8px; }
-    .row { display: flex; gap: 8px; }
-    input {
-      width: 100%; background: var(--bg); color: var(--text);
-      border: 1px solid var(--border); border-radius: 12px;
-      padding: 11px 12px; font-size: 14px; outline: none;
-    }
-    input:focus { border-color: var(--accent); }
-    button.btn {
-      background: var(--accent); color: #111; border: 0; border-radius: 12px;
-      padding: 11px 14px; font-weight: 700; font-size: 13px; cursor: pointer;
-      white-space: nowrap;
-    }
-    button.ghost {
-      background: var(--card2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px 10px; font-size: 12px; cursor: pointer;
-    }
-    .list { display: flex; flex-direction: column; gap: 8px; }
-    .track {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 11px 12px;
-    }
-    .track.playing { border-color: var(--accent); }
-    .track-main { flex: 1; min-width: 0; cursor: pointer; }
-    .track-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .track-url { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .mini {
-      position: fixed; left: 12px; right: 12px;
-      bottom: calc(env(safe-area-inset-bottom) + 12px);
-      background: rgba(21, 21, 26, 0.96);
-      border: 1px solid var(--border); border-radius: 18px;
-      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .mini-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .mini-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mini-sub { font-size: 11px; color: var(--muted); }
-    .mini-ctrl { display: flex; gap: 6px; }
-    audio { width: 100%; height: 34px; }
-    .footer { text-align: center; color: var(--muted); font-size: 11px; margin-top: 18px; }
-    .hidden { display: none; }
+    :root { --bg:#0b0b0d; --card:#15151a; --card2:#1c1c24; --text:#f5f5f7; --muted:#9a9aa3; --accent:#f2c94c; --border:#26262f; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100dvh; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 116px); }
+    .top { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .logo { width:42px; height:42px; border-radius:12px; background:var(--card); border:1px solid var(--border); display:grid; place-items:center; color:var(--accent); font-weight:800; font-size:20px; }
+    h1 { margin:0; font-size:18px; }
+    .sub { color:var(--muted); font-size:12px; margin-top:2px; }
+    .tabs { display:flex; gap:8px; margin-bottom:14px; }
+    .tab { flex:1; background:var(--card); color:var(--muted); border:1px solid var(--border); border-radius:12px; padding:10px; font-weight:600; font-size:13px; cursor:pointer; }
+    .tab.active { background:var(--card2); color:var(--accent); border-color:var(--accent); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:14px; margin-bottom:12px; }
+    .col { display:flex; flex-direction:column; gap:8px; }
+    .row { display:flex; gap:8px; }
+    input { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:12px; padding:11px 12px; font-size:14px; outline:none; }
+    input:focus { border-color:var(--accent); }
+    button.btn { background:var(--accent); color:#111; border:0; border-radius:12px; padding:11px 14px; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap; }
+    button.ghost { background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:7px 10px; font-size:12px; cursor:pointer; }
+    .list { display:flex; flex-direction:column; gap:8px; }
+    .track { display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:11px 12px; }
+    .track.playing { border-color:var(--accent); }
+    .track-main { flex:1; min-width:0; cursor:pointer; }
+    .track-title { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .track-url { font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+    .mini { position:fixed; left:12px; right:12px; bottom:calc(env(safe-area-inset-bottom) + 12px); background:rgba(21,21,26,0.96); border:1px solid var(--border); border-radius:18px; padding:10px 12px; display:flex; flex-direction:column; gap:8px; }
+    .mini-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .mini-title { font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .mini-sub { font-size:11px; color:var(--muted); }
+    .mini-ctrl { display:flex; gap:6px; }
+    audio { width:100%; height:34px; }
+    .footer { text-align:center; color:var(--muted); font-size:11px; margin-top:18px; }
+    .hidden { display:none; }
   </style>
 </head>
 <body>
@@ -131,7 +75,7 @@
         <button class="btn" id="addBtn" type="button">Simpan ke Daftar</button>
         <button class="ghost" id="exportBtn" type="button">Salin JSON</button>
       </div>
-      <div class="sub" id="msg">Catatan: URL stream harus bisa diakses langsung (HTTPS) dan tidak diblokir CORS/403.</div>
+      <div class="sub" id="msg">URL stream harus HTTPS dan tidak diblokir CORS/403.</div>
     </div>
   </section>
 
@@ -153,8 +97,9 @@
   </div>
 
   <script>
-    const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b0b0d"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#f2c94c" font-family="Arial, sans-serif" font-size="280" font-weight="800">S</text></svg>`;
+    const iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b0b0d"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#f2c94c" font-family="Arial,sans-serif" font-size="280" font-weight="800">S</text></svg>';
     const iconUrl = "data:image/svg+xml," + encodeURIComponent(iconSvg);
+
     const appleIcon = document.createElement("link");
     appleIcon.rel = "apple-touch-icon";
     appleIcon.href = iconUrl;
@@ -176,9 +121,13 @@
       { title: "Sample Audio 2", url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" }
     ];
 
-    let tracks = JSON.parse(localStorage.getItem(KEY) || "null") || defaultTracks;
-    let currentIndex = -1;
+    let tracks = defaultTracks.slice();
+    try {
+      const parsed = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (Array.isArray(parsed) && parsed.length) tracks = parsed;
+    } catch (_) {}
 
+    let currentIndex = -1;
     const player = document.getElementById("player");
     const listEl = document.getElementById("trackList");
     const searchEl = document.getElementById("searchInput");
@@ -186,7 +135,15 @@
     const nowSub = document.getElementById("nowSub");
     const toggleBtn = document.getElementById("toggleBtn");
 
-    function save() { localStorage.setItem(KEY, JSON.stringify(tracks)); }
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(tracks)); } catch (_) {}
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, function(m) {
+        return { "&":"&", "<":"<", ">":">", '"':""", "'":"'" }[m];
+      });
+    }
 
     function updateMediaSession(track) {
       if (!("mediaSession" in navigator) || !track) return;
@@ -195,10 +152,10 @@
         artist: "Shify Web",
         artwork: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml" }]
       });
-      navigator.mediaSession.setActionHandler("play", () => player.play());
-      navigator.mediaSession.setActionHandler("pause", () => player.pause());
-      navigator.mediaSession.setActionHandler("previoustrack", () => playAt(currentIndex - 1));
-      navigator.mediaSession.setActionHandler("nexttrack", () => playAt(currentIndex + 1));
+      navigator.mediaSession.setActionHandler("play", function() { player.play(); });
+      navigator.mediaSession.setActionHandler("pause", function() { player.pause(); });
+      navigator.mediaSession.setActionHandler("previoustrack", function() { playAt(currentIndex - 1); });
+      navigator.mediaSession.setActionHandler("nexttrack", function() { playAt(currentIndex + 1); });
     }
 
     function playAt(index) {
@@ -207,31 +164,32 @@
       const t = tracks[currentIndex];
       player.src = t.url;
       nowTitle.textContent = t.title;
-      nowSub.textContent = `Track ${currentIndex + 1} dari ${tracks.length}`;
+      nowSub.textContent = "Track " + (currentIndex + 1) + " dari " + tracks.length;
       updateMediaSession(t);
       render();
-      player.play().catch(() => { nowSub.textContent = "Tekan Play pada player jika diblokir."; });
+      player.play().catch(function() { nowSub.textContent = "Tekan Play pada player jika diblokir."; });
     }
 
     function render() {
       const q = searchEl.value.trim().toLowerCase();
       const filtered = tracks
-        .map((t, i) => ({ ...t, i }))
-        .filter(item => !q || item.title.toLowerCase().includes(q) || item.url.toLowerCase().includes(q));
+        .map(function(t, i) { return { title: t.title, url: t.url, i: i }; })
+        .filter(function(item) {
+          return !q || item.title.toLowerCase().indexOf(q) !== -1 || item.url.toLowerCase().indexOf(q) !== -1;
+        });
 
-      listEl.innerHTML = filtered.length ? "" : `<div class="card sub">Belum ada lagu yang cocok.</div>`;
-      for (const item of filtered) {
+      listEl.innerHTML = filtered.length ? "" : '<div class="card sub">Belum ada lagu yang cocok.</div>';
+      filtered.forEach(function(item) {
         const div = document.createElement("div");
         div.className = "track" + (item.i === currentIndex ? " playing" : "");
-        div.innerHTML = `
-          <div class="track-main">
-            <div class="track-title">${escapeHtml(item.title)}</div>
-            <div class="track-url">${escapeHtml(item.url)}</div>
-          </div>
-          <button class="ghost" type="button">Hapus</button>
-        `;
-        div.querySelector(".track-main").addEventListener("click", () => playAt(item.i));
-        div.querySelector("button").addEventListener("click", () => {
+        div.innerHTML =
+          '<div class="track-main">' +
+            '<div class="track-title">' + escapeHtml(item.title) + '</div>' +
+            '<div class="track-url">' + escapeHtml(item.url) + '</div>' +
+          '</div>' +
+          '<button class="ghost" type="button">Hapus</button>';
+        div.querySelector(".track-main").addEventListener("click", function() { playAt(item.i); });
+        div.querySelector("button").addEventListener("click", function() {
           tracks.splice(item.i, 1);
           if (currentIndex === item.i) { currentIndex = -1; player.pause(); player.removeAttribute("src"); }
           else if (currentIndex > item.i) currentIndex--;
@@ -239,29 +197,25 @@
           render();
         });
         listEl.appendChild(div);
-      }
+      });
     }
 
-    function escapeHtml(s) {
-      return s.replace(/[&<>"']/g, m => ({ "&":"&","<":"<",">":">",'"':""","'":"'" }[m]));
-    }
-
-    document.querySelectorAll(".tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll(".tab").forEach(function(b) { b.classList.remove("active"); });
         btn.classList.add("active");
-        const tab = btn.dataset.tab;
+        const tab = btn.getAttribute("data-tab");
         document.getElementById("view-queue").classList.toggle("hidden", tab !== "queue");
         document.getElementById("view-add").classList.toggle("hidden", tab !== "add");
       });
     });
 
-    document.getElementById("addBtn").addEventListener("click", () => {
+    document.getElementById("addBtn").addEventListener("click", function() {
       const url = document.getElementById("urlInput").value.trim();
       const title = document.getElementById("titleInput").value.trim() || url.split("/").pop() || "Lagu Baru";
       const msg = document.getElementById("msg");
       if (!url) { msg.textContent = "Isi URL audio terlebih dahulu."; return; }
-      tracks.unshift({ title, url });
+      tracks.unshift({ title: title, url: url });
       if (currentIndex >= 0) currentIndex++;
       save();
       document.getElementById("titleInput").value = "";
@@ -270,26 +224,25 @@
       render();
     });
 
-    document.getElementById("exportBtn").addEventListener("click", async () => {
+    document.getElementById("exportBtn").addEventListener("click", function() {
       const msg = document.getElementById("msg");
-      try {
-        await navigator.clipboard.writeText(JSON.stringify(tracks, null, 2));
-        msg.textContent = "JSON daftar lagu disalin ke clipboard.";
-      } catch {
-        msg.textContent = "Gagal menyalin otomatis.";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(JSON.stringify(tracks, null, 2))
+          .then(function() { msg.textContent = "JSON daftar lagu disalin ke clipboard."; })
+          .catch(function() { msg.textContent = "Gagal menyalin otomatis."; });
       }
     });
 
-    toggleBtn.addEventListener("click", () => {
+    toggleBtn.addEventListener("click", function() {
       if (!player.src && tracks.length) return playAt(0);
-      if (player.paused) player.play().catch(() => {});
+      if (player.paused) player.play().catch(function() {});
       else player.pause();
     });
-    document.getElementById("prevBtn").addEventListener("click", () => playAt(currentIndex - 1));
-    document.getElementById("nextBtn").addEventListener("click", () => playAt(currentIndex + 1));
-    player.addEventListener("play", () => { toggleBtn.textContent = "Pause"; });
-    player.addEventListener("pause", () => { toggleBtn.textContent = "Play"; });
-    player.addEventListener("ended", () => playAt(currentIndex + 1));
+    document.getElementById("prevBtn").addEventListener("click", function() { playAt(currentIndex - 1); });
+    document.getElementById("nextBtn").addEventListener("click", function() { playAt(currentIndex + 1); });
+    player.addEventListener("play", function() { toggleBtn.textContent = "Pause"; });
+    player.addEventListener("pause", function() { toggleBtn.textContent = "Play"; });
+    player.addEventListener("ended", function() { playAt(currentIndex + 1); });
     searchEl.addEventListener("input", render);
 
     render();
